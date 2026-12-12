@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,187 +16,50 @@
             <h2>My Portfolio</h2>
 
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#bonus">Bonus Game</a></li>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="bonus.html">Bonus Game</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- HOME SECTION -->
     <section id="home">
-        <h1>Welcome to My Portfolio!</h1>
 
-        <img src="profile.jpeg" alt="My Profile Photo">
+        <div class="hero">
+            <img src="profile.jpeg" alt="My Profile Photo">
 
-        <p class="intro">Hello! My name is Nazrin.</p>
-
-        <p>
-            I'm a student with a creative soul, drawn to literature,
-            music, and art. Let's explore a little part of my world.
-        </p>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-        <h2>Who Am I?</h2>
-
-        <p>
-            I'm Nazrin, a Mathematics student with a curious mind and a creative side.
-            I would describe myself as a quiet observer, but I also enjoy meeting
-            people and connecting with others. I value honesty and genuine relationships.
-        </p>
-
-        <p>
-            I've always enjoyed reading, especially detective novels.
-            Agatha Christie and Dan Brown are among the authors I enjoy reading,
-            and I also appreciate Azerbaijani literature, particularly the works
-            of Jalil Mammadguluzadeh. I love the way a good story can keep me
-            curious until the very end.
-        </p>
-
-        <p>
-            Music is another important part of my life. I usually prefer cheerful
-            and rhythmic music, and I also enjoy dancing. Swimming is another
-            activity I love, as it gives me a chance to stay active and enjoy my free time.
-        </p>
-
-        <p>
-            I also have a creative side. I enjoy drawing, especially painting
-            on walls, which has become one of my favorite hobbies. Besides these
-            interests, I like taking part in volunteer activities whenever I have free time.
-        </p>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-
-        <h2>My Projects</h2>
-
-        <p class="projects-intro">
-            Here are some of the projects and activities I have worked on.
-        </p>
-
-        <!-- PROJECT 1 -->
-        <div class="project">
-            <h3>Project 1</h3>
+            <p class="intro">Hello! My name is Nazrin.</p>
 
             <p>
-                This video presents my first project and shows the work
-                completed as part of the course.
-            </p>
-
-            <div class="project-images">
-                <img src="images/project1-1.jpg.jpeg" alt="Project 1 photo 1">
-                <img src="images/project1-2.jpg.jpeg" alt="Project 1 photo 2">
-            </div>
-
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/ZUbLoW-O3JI"
-                    title="Project 1 Video"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <p class="video-credit">
-                Video hosted on YouTube by its original creator.
-                <a href="https://youtu.be/ZUbLoW-O3JI"
-                   target="_blank" rel="noopener noreferrer">
-                    Watch on YouTube
-                </a>
+                I'm a student with a creative soul, drawn to literature,
+                music, and art. Let's explore a little part of my world.
             </p>
         </div>
 
-        <!-- PROJECT 2 -->
-        <div class="project">
-            <h3>Project 2 - Hour of Code</h3>
+        <div class="home-cards">
+            <article class="home-card home-card-about">
+                <span class="home-card-icon" aria-hidden="true">📚</span>
+                <h3>About Me</h3>
+                <p>Learn more about who I am and what I love.</p>
+                <a href="about.html" class="home-card-link">Read More →</a>
+            </article>
 
-            <p>
-                Hour of Code is a coding activity that introduces
-                programming concepts and encourages students to explore coding.
-            </p>
+            <article class="home-card home-card-projects">
+                <span class="home-card-icon" aria-hidden="true">💼</span>
+                <h3>My Projects</h3>
+                <p>Check out the coding, robotics and course work I have created.</p>
+                <a href="projects.html" class="home-card-link">View Projects →</a>
+            </article>
 
-            <div class="project-images">
-                <img src="images/hour-of-code-1.jpg.jpeg" alt="Hour of Code photo 1">
-                <img src="images/hour-of-code-2.jpg.jpeg" alt="Hour of Code photo 2">
-                <img src="images/hour-of-code-3.jpg.jpeg" alt="Hour of Code photo 3">
-            </div>
-
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/yKE3ACr9y38"
-                    title="Hour of Code Video"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <p class="video-credit">
-                Video hosted on YouTube by its original creator.
-                <a href="https://youtu.be/yKE3ACr9y38"
-                   target="_blank" rel="noopener noreferrer">
-                    Watch on YouTube
-                </a>
-            </p>
+            <article class="home-card home-card-memories">
+                <span class="home-card-icon" aria-hidden="true">🎮</span>
+                <h3>Bonus Game</h3>
+                <p>Flip the cards, find the pairs and test your memory.</p>
+                <a href="bonus.html" class="home-card-link">Play Game →</a>
+            </article>
         </div>
-
-        <!-- PROJECT 3 -->
-        <div class="project">
-            <h3>Project 3 - Robotics</h3>
-
-            <p>
-                This project focuses on robotics and demonstrates
-                practical work related to technology and innovation.
-            </p>
-
-            <div class="project-images">
-                <img src="images/robotics-1.jpg.jpeg" alt="Robotics photo 1">
-                <img src="images/robotics-2.jpg.jpeg" alt="Robotics photo 2">
-                <img src="images/robotics-3.jpg.jpeg" alt="Robotics photo 3">
-            </div>
-
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/KFPruHo1As0"
-                    title="Robotics Project Video"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <p class="video-credit">
-                Video hosted on YouTube by its original creator.
-                <a href="https://youtu.be/KFPruHo1As0"
-                   target="_blank" rel="noopener noreferrer">
-                    Watch on YouTube
-                </a>
-            </p>
-        </div>
-
-    </section>
-
-    <!-- BONUS MEMORY GAME SECTION -->
-    <section id="bonus" class="bonus-section">
-
-        <p class="bonus-label">A LITTLE SURPRISE FOR YOU</p>
-
-        <h2>A Little Bonus for You!</h2>
-
-        <p>
-            You've explored my world, now it's time for a little game!
-            Flip the cards, find the matching pairs and test your memory.
-        </p>
-
-        <a href="game/index.html" class="bonus-button">
-            ♡ Play Memory Game ♡
-        </a>
-
-        <p class="bonus-note">
-            20 cards · 10 matching pairs · Have fun!
-        </p>
 
     </section>
 
