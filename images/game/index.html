@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,7 +15,7 @@
 
     <main class="game-container">
 
-        <a href="../../index.html" class="back-link">← Back to Portfolio</a>
+        <a href="../index.html" class="back-link">← Back to Portfolio</a>
 
         <header class="game-header">
             <p class="small-title">A LITTLE GAME ABOUT ME</p>
@@ -36,7 +37,7 @@
 
             <div class="info-box">
                 <span>Matched Pairs</span>
-                <strong id="matched">0 / 8</strong>
+                <strong id="matched">0 / 6</strong>
             </div>
 
             <button id="restart-btn">↻ Restart</button>
@@ -49,21 +50,21 @@
 
         </section>
 
+        <div id="win-message" class="win-message hidden">
+
+            <h2>You did it! ♡</h2>
+
+            <p>You discovered a little more about me!</p>
+
+            <button id="play-again">Play Again</button>
+
+        </div>
+
         <footer>
             Made with love ♡
         </footer>
 
     </main>
-
-    <div id="modal" class="modal hidden">
-        <div class="modal-box">
-            <p id="modal-label" class="modal-label"></p>
-            <h2 id="modal-title" class="hidden">You know me now! ♡</h2>
-            <p id="modal-text" class="modal-text"></p>
-            <p id="modal-hint" class="modal-hint">Click anywhere to continue</p>
-            <button id="modal-btn" class="hidden">Play Again</button>
-        </div>
-    </div>
 
     <script src="script.js"></script>
 

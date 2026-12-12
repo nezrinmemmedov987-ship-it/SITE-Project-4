@@ -1,3 +1,4 @@
+
 const cardItems = [
     { name: "art", emoji: "🎨" },
     { name: "architecture", emoji: "🏛️" },
@@ -6,54 +7,26 @@ const cardItems = [
     { name: "books", emoji: "📚" },
     { name: "creativity", emoji: "✨" },
     { name: "music", emoji: "🎵" },
-    { name: "flowers", emoji: "🌷" }
-];
-
-const facts = [
-    "I study math at ADA University in Baku, Azerbaijan.",
-    "I volunteered at Asan Service from June to August 2026 and I am volunteering at the ADA Volunteers Movement.",
-    "I enjoy math, chemistry and physics, especially logical thinking.",
-    "I know 3 languages: Azerbaijani, Turkish and English.",
-    "I have basic knowledge of Python and good knowledge of Microsoft Excel.",
-    "In my free time I enjoy reading fiction books, drawing (especially on walls), listening to music and swimming.",
-    "My future goals are to improve in mathematics and study architecture."
+    { name: "travel", emoji: "✈️" },
+    { name: "flowers", emoji: "🌷" },
+    { name: "coffee", emoji: "☕" }
 ];
 
 const board = document.getElementById("memory-board");
 const movesDisplay = document.getElementById("moves");
 const matchedDisplay = document.getElementById("matched");
 const restartButton = document.getElementById("restart-btn");
-
-const modal = document.getElementById("modal");
-const modalLabel = document.getElementById("modal-label");
-const modalTitle = document.getElementById("modal-title");
-const modalText = document.getElementById("modal-text");
-const modalHint = document.getElementById("modal-hint");
-const modalButton = document.getElementById("modal-btn");
+const winMessage = document.getElementById("win-message");
+const playAgainButton = document.getElementById("play-again");
 
 let firstCard = null;
 let secondCard = null;
 let moves = 0;
 let matchedPairs = 0;
 let lockBoard = false;
-let resetTimer = null;
-let modalTimer = null;
-
-function shuffle(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
 
 function createGame() {
-    clearTimeout(resetTimer);
-    clearTimeout(modalTimer);
-
     board.innerHTML = "";
-    modal.classList.add("hidden");
-
     firstCard = null;
     secondCard = null;
     moves = 0;
@@ -62,8 +35,11 @@ function createGame() {
 
     movesDisplay.textContent = moves;
     matchedDisplay.textContent = `0 / ${cardItems.length}`;
+    winMessage.classList.add("hidden");
 
-    const cards = shuffle([...cardItems, ...cardItems]);
+    const cards = [...cardItems, ...cardItems];
+
+    cards.sort(() => Math.random() - 0.5);
 
     cards.forEach(item => {
         const card = document.createElement("button");
@@ -106,36 +82,6 @@ function flipCard(card) {
     checkMatch();
 }
 
-function showModal(step) {
-    const isLast = step === cardItems.length;
-
-    if (isLast) {
-        modalLabel.classList.add("hidden");
-        modalText.classList.add("hidden");
-        modalHint.classList.add("hidden");
-        modalTitle.classList.remove("hidden");
-        modalButton.classList.remove("hidden");
-    } else {
-        modalLabel.textContent = `ABOUT ME · ${step} / ${facts.length}`;
-        modalText.textContent = facts[step - 1];
-        modalLabel.classList.remove("hidden");
-        modalText.classList.remove("hidden");
-        modalHint.classList.remove("hidden");
-        modalTitle.classList.add("hidden");
-        modalButton.classList.add("hidden");
-    }
-
-    modal.classList.remove("hidden");
-}
-
-function closeModal() {
-    // Son mesajda yalnız "Play Again" düyməsi işləyir
-    if (matchedPairs === cardItems.length) return;
-
-    modal.classList.add("hidden");
-    lockBoard = false;
-}
-
 function checkMatch() {
     const isMatch = firstCard.dataset.name === secondCard.dataset.name;
 
@@ -144,20 +90,20 @@ function checkMatch() {
         secondCard.classList.add("matched");
 
         matchedPairs++;
-        matchedDisplay.textContent = `${matchedPairs} / ${cardItems.length}`;
+        matchedDisplay.textContent =
+            `${matchedPairs} / ${cardItems.length}`;
 
         resetTurn();
 
-        // Oyun dayanır, məlumat bağlanana qədər kartlar işləmir
-        lockBoard = true;
-
-        modalTimer = setTimeout(() => {
-            showModal(matchedPairs);
-        }, 700);
+        if (matchedPairs === cardItems.length) {
+            setTimeout(() => {
+                winMessage.classList.remove("hidden");
+            }, 500);
+        }
     } else {
         lockBoard = true;
 
-        resetTimer = setTimeout(() => {
+        setTimeout(() => {
             firstCard.classList.remove("flipped");
             secondCard.classList.remove("flipped");
             resetTurn();
@@ -171,19 +117,7 @@ function resetTurn() {
     lockBoard = false;
 }
 
-// Ekranın istənilən yerinə klikləyəndə məlumat bağlanır
-modal.addEventListener("click", closeModal);
-
-// Klaviatura: Enter, Space və ya Escape ilə də bağlanır
-document.addEventListener("keydown", (e) => {
-    if (modal.classList.contains("hidden")) return;
-    if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
-        e.preventDefault();
-        closeModal();
-    }
-});
-
-modalButton.addEventListener("click", createGame);
 restartButton.addEventListener("click", createGame);
+playAgainButton.addEventListener("click", createGame);
 
 createGame();

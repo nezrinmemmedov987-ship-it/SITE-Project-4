@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 * {
@@ -89,7 +90,7 @@ body {
 }
 
 #restart-btn,
-#modal-btn {
+#play-again {
     border: none;
     background: #d9bd70;
     color: #ffffff;
@@ -103,16 +104,16 @@ body {
 }
 
 #restart-btn:hover,
-#modal-btn:hover {
+#play-again:hover {
     background: #b18a36;
     transform: translateY(-2px);
 }
 
 .memory-board {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 16px;
-    max-width: 620px;
+    max-width: 850px;
     margin: auto;
 }
 
@@ -180,78 +181,32 @@ body {
     border-color: #9eaf8f;
 }
 
-/* Ortada çıxan məlumat pəncərəsi */
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(70, 83, 68, 0.45);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 100;
-    cursor: pointer;
-    animation: fadeIn 0.3s ease;
-}
-
-.modal-box {
+.win-message {
+    text-align: center;
     background: #fffdf4;
     border: 1px solid #e6dfc7;
     border-radius: 20px;
-    padding: 35px 30px;
+    padding: 35px;
+    margin: 35px auto 0;
     max-width: 450px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 12px 35px rgba(70, 83, 68, 0.15);
-    animation: popIn 0.4s ease;
+    box-shadow: 0 8px 25px rgba(70, 83, 68, 0.06);
 }
 
-.modal-label {
-    color: #b18a36;
-    letter-spacing: 2px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 16px;
-}
-
-.modal-box h2 {
+.win-message h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
+    font-size: 30px;
     color: #65775b;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
 }
 
-.modal-text {
-    font-size: 17px;
-    line-height: 1.7;
-    color: #465344;
+.win-message p {
+    color: #777b6c;
     margin-bottom: 20px;
-}
-
-.modal-hint {
-    color: #a19d87;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes popIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9) translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+    line-height: 1.6;
 }
 
 .hidden {
-    display: none !important;
+    display: none;
 }
 
 footer {
@@ -283,8 +238,8 @@ footer {
     }
 
     .memory-board {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
     }
 
     .game-info {
@@ -297,19 +252,6 @@ footer {
     }
 
     .card-front {
-        font-size: 24px;
-        border-radius: 12px;
-    }
-
-    .card-back {
-        border-radius: 12px;
-    }
-
-    .modal-box {
-        padding: 28px 22px;
-    }
-
-    .modal-text {
-        font-size: 16px;
+        font-size: 28px;
     }
 }
