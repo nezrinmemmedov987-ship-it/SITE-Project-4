@@ -1,0 +1,257 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f3e8;
+    color: #465344;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+.game-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.back-link {
+    color: #65775b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #b18a36;
+}
+
+.game-header {
+    text-align: center;
+    margin: 45px 0 35px;
+}
+
+.small-title {
+    color: #b18a36;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.game-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    color: #465344;
+    margin-bottom: 15px;
+}
+
+.intro {
+    color: #777b6c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.info-box {
+    background: #ffffff;
+    border: 1px solid #e6e2cf;
+    border-radius: 14px;
+    padding: 12px 25px;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(70, 83, 68, 0.04);
+}
+
+.info-box span {
+    display: block;
+    color: #92917e;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.info-box strong {
+    font-size: 21px;
+    color: #65775b;
+}
+
+#restart-btn,
+#play-again {
+    border: none;
+    background: #d9bd70;
+    color: #ffffff;
+    padding: 14px 23px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#restart-btn:hover,
+#play-again:hover {
+    background: #b18a36;
+    transform: translateY(-2px);
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    border: none;
+    background: transparent;
+    perspective: 1000px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .card-inner,
+.memory-card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+    background: #dce5d3;
+    border: 2px solid #c3d0b8;
+    color: #65775b;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.memory-card:hover:not(.flipped):not(.matched) .card-front {
+    background: #cbd9c0;
+    transform: translateY(-3px);
+}
+
+.card-back {
+    background: #fffdf4;
+    border: 2px solid #dfca91;
+    transform: rotateY(180deg);
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+.memory-card.matched {
+    cursor: default;
+}
+
+.memory-card.matched .card-back {
+    background: #e8eddf;
+    border-color: #9eaf8f;
+}
+
+.win-message {
+    text-align: center;
+    background: #fffdf4;
+    border: 1px solid #e6dfc7;
+    border-radius: 20px;
+    padding: 35px;
+    margin: 35px auto 0;
+    max-width: 450px;
+    box-shadow: 0 8px 25px rgba(70, 83, 68, 0.06);
+}
+
+.win-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #65775b;
+    margin-bottom: 12px;
+}
+
+.win-message p {
+    color: #777b6c;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    padding-bottom: 20px;
+    color: #a19d87;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .game-container {
+        padding: 25px 18px;
+    }
+
+    .memory-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .card-front {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        margin-top: 35px;
+    }
+
+    .memory-board {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .game-info {
+        gap: 10px;
+    }
+
+    .info-box {
+        min-width: 110px;
+        padding: 10px 15px;
+    }
+
+    .card-front {
+        font-size: 28px;
+    }
+}

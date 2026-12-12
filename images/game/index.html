@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How Well Do You Know Me?</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <a href="../index.html" class="back-link">← Back to Portfolio</a>
+
+        <header class="game-header">
+            <p class="small-title">A LITTLE GAME ABOUT ME</p>
+
+            <h1>How Well Do You Know Me?</h1>
+
+            <p class="intro">
+                A little journey into my world.
+                Flip the cards and find the matching pairs!
+            </p>
+        </header>
+
+        <section class="game-info">
+
+            <div class="info-box">
+                <span>Moves</span>
+                <strong id="moves">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Matched Pairs</span>
+                <strong id="matched">0 / 6</strong>
+            </div>
+
+            <button id="restart-btn">↻ Restart</button>
+
+        </section>
+
+        <section class="memory-board" id="memory-board">
+
+            <!-- Cards will be added with JavaScript -->
+
+        </section>
+
+        <div id="win-message" class="win-message hidden">
+
+            <h2>You did it! ♡</h2>
+
+            <p>You discovered a little more about me!</p>
+
+            <button id="play-again">Play Again</button>
+
+        </div>
+
+        <footer>
+            Made with love ♡
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
