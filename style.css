@@ -96,6 +96,113 @@ section p {
     font-weight: bold;
 }
 
+/* HOME CARDS */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 960px;
+    margin: 48px auto 0;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 22px 24px;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    box-shadow: 0 5px 18px rgba(91, 105, 68, 0.08);
+}
+
+.home-card-about {
+    background-color: #e4eed8;
+    border-color: #c9d9b6;
+}
+
+.home-card-projects {
+    background-color: #f6edd4;
+    border-color: #e6d4a4;
+}
+
+.home-card-memories {
+    background-color: #f7e8eb;
+    border-color: #e8d0d6;
+}
+
+.home-card-icon {
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.home-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.home-card-about h3 {
+    color: #687b4e;
+}
+
+.home-card-projects h3 {
+    color: #9b7928;
+}
+
+.home-card-memories h3 {
+    color: #a56d7c;
+}
+
+.home-card p {
+    max-width: none;
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.home-card-button {
+    display: inline-block;
+    margin-top: auto;
+    padding: 11px 22px;
+    border-radius: 30px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card-about .home-card-button {
+    background-color: #687b4e;
+    box-shadow: 0 4px 12px rgba(104, 123, 78, 0.18);
+}
+
+.home-card-about .home-card-button:hover {
+    background-color: #55663e;
+    transform: translateY(-3px);
+}
+
+.home-card-projects .home-card-button {
+    background-color: #c5a34f;
+    box-shadow: 0 4px 12px rgba(177, 139, 50, 0.18);
+}
+
+.home-card-projects .home-card-button:hover {
+    background-color: #a98939;
+    transform: translateY(-3px);
+}
+
+.home-card-memories .home-card-button {
+    background-color: #c18c9a;
+    box-shadow: 0 4px 12px rgba(193, 140, 154, 0.2);
+}
+
+.home-card-memories .home-card-button:hover {
+    background-color: #a87484;
+    transform: translateY(-3px);
+}
+
 /* ABOUT */
 #about {
     background-color: #f8f7ed;
@@ -282,6 +389,12 @@ footer a:hover {
 
     #home h1 {
         font-size: 29px;
+    }
+
+    .home-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 36px;
     }
 
     .project {
