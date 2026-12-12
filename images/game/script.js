@@ -23,10 +23,12 @@ const board = document.getElementById("memory-board");
 const movesDisplay = document.getElementById("moves");
 const matchedDisplay = document.getElementById("matched");
 const restartButton = document.getElementById("restart-btn");
-const winMessage = document.getElementById("win-message");
-const playAgainButton = document.getElementById("play-again");
-const factsSection = document.getElementById("facts-section");
-const factsList = document.getElementById("facts-list");
+
+const modal = document.getElementById("modal");
+const modalLabel = document.getElementById("modal-label");
+const modalTitle = document.getElementById("modal-title");
+const modalText = document.getElementById("modal-text");
+const modalButton = document.getElementById("modal-btn");
 
 let firstCard = null;
 let secondCard = null;
@@ -34,6 +36,7 @@ let moves = 0;
 let matchedPairs = 0;
 let lockBoard = false;
 let resetTimer = null;
+let modalTimer = null;
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -45,10 +48,10 @@ function shuffle(array) {
 
 function createGame() {
     clearTimeout(resetTimer);
+    clearTimeout(modalTimer);
 
     board.innerHTML = "";
-    factsList.innerHTML = "";
-    factsSection.classList.add("hidden");
+    modal.classList.add("hidden");
 
     firstCard = null;
     secondCard = null;
@@ -58,7 +61,6 @@ function createGame() {
 
     movesDisplay.textContent = moves;
     matchedDisplay.textContent = `0 / ${cardItems.length}`;
-    winMessage.classList.add("hidden");
 
     const cards = shuffle([...cardItems, ...cardItems]);
 
@@ -103,14 +105,24 @@ function flipCard(card) {
     checkMatch();
 }
 
-function addFact(text, number) {
-    factsSection.classList.remove("hidden");
+function showModal(step) {
+    const isLast = step === cardItems.length;
 
-    const item = document.createElement("div");
-    item.classList.add("fact-item");
-    item.innerHTML = `<span class="fact-number">${number}</span><p>${text}</p>`;
+    if (isLast) {
+        modalLabel.classList.add("hidden");
+        modalText.classList.add("hidden");
+        modalTitle.classList.remove("hidden");
+        modalButton.textContent = "Play Again";
+    } else {
+        modalLabel.textContent = `ABOUT ME · ${step} / ${facts.length}`;
+        modalLabel.classList.remove("hidden");
+        modalText.textContent = facts[step - 1];
+        modalText.classList.remove("hidden");
+        modalTitle.classList.add("hidden");
+        modalButton.textContent = "Continue";
+    }
 
-    factsList.appendChild(item);
+    modal.classList.remove("hidden");
 }
 
 function checkMatch() {
@@ -125,14 +137,12 @@ function checkMatch() {
 
         resetTurn();
 
-        if (matchedPairs < cardItems.length) {
-            addFact(facts[matchedPairs - 1], matchedPairs);
-        } else {
-            setTimeout(() => {
-                winMessage.classList.remove("hidden");
-                winMessage.scrollIntoView({ behavior: "smooth", block: "center" });
-            }, 500);
-        }
+        // Pəncərə bağlanana qədər kartlar bağlı qalır
+        lockBoard = true;
+
+        modalTimer = setTimeout(() => {
+            showModal(matchedPairs);
+        }, 700);
     } else {
         lockBoard = true;
 
@@ -150,7 +160,16 @@ function resetTurn() {
     lockBoard = false;
 }
 
+modalButton.addEventListener("click", () => {
+    if (matchedPairs === cardItems.length) {
+        createGame();
+        return;
+    }
+
+    modal.classList.add("hidden");
+    lockBoard = false;
+});
+
 restartButton.addEventListener("click", createGame);
-playAgainButton.addEventListener("click", createGame);
 
 createGame();

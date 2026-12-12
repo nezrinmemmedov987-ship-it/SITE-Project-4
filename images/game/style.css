@@ -89,7 +89,7 @@ body {
 }
 
 #restart-btn,
-#play-again {
+#modal-btn {
     border: none;
     background: #d9bd70;
     color: #ffffff;
@@ -103,7 +103,7 @@ body {
 }
 
 #restart-btn:hover,
-#play-again:hover {
+#modal-btn:hover {
     background: #b18a36;
     transform: translateY(-2px);
 }
@@ -180,83 +180,71 @@ body {
     border-color: #9eaf8f;
 }
 
-.facts-section {
-    max-width: 620px;
-    margin: 35px auto 0;
-}
-
-.facts-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    color: #65775b;
-    text-align: center;
-    margin-bottom: 18px;
-}
-
-.fact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    background: #ffffff;
-    border: 1px solid #e6e2cf;
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(70, 83, 68, 0.04);
-    animation: factIn 0.5s ease;
-}
-
-.fact-number {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #d9bd70;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
+/* Ortada çıxan məlumat pəncərəsi */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(70, 83, 68, 0.45);
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
 }
 
-.fact-item p {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #465344;
-}
-
-@keyframes factIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.win-message {
-    text-align: center;
+.modal-box {
     background: #fffdf4;
     border: 1px solid #e6dfc7;
     border-radius: 20px;
-    padding: 35px;
-    margin: 35px auto 0;
+    padding: 35px 30px;
     max-width: 450px;
-    box-shadow: 0 8px 25px rgba(70, 83, 68, 0.06);
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(70, 83, 68, 0.15);
+    animation: popIn 0.4s ease;
 }
 
-.win-message h2 {
+.modal-label {
+    color: #b18a36;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.modal-box h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 30px;
+    font-size: 32px;
     color: #65775b;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
+}
+
+.modal-text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #465344;
+    margin-bottom: 26px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 footer {
@@ -308,5 +296,13 @@ footer {
 
     .card-back {
         border-radius: 12px;
+    }
+
+    .modal-box {
+        padding: 28px 22px;
+    }
+
+    .modal-text {
+        font-size: 16px;
     }
 }
