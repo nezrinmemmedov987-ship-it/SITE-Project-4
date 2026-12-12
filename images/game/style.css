@@ -190,6 +190,7 @@ body {
     align-items: center;
     padding: 20px;
     z-index: 100;
+    cursor: pointer;
     animation: fadeIn 0.3s ease;
 }
 
@@ -224,7 +225,13 @@ body {
     font-size: 17px;
     line-height: 1.7;
     color: #465344;
-    margin-bottom: 26px;
+    margin-bottom: 20px;
+}
+
+.modal-hint {
+    color: #a19d87;
+    font-size: 13px;
+    letter-spacing: 0.5px;
 }
 
 @keyframes fadeIn {

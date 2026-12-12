@@ -28,6 +28,7 @@ const modal = document.getElementById("modal");
 const modalLabel = document.getElementById("modal-label");
 const modalTitle = document.getElementById("modal-title");
 const modalText = document.getElementById("modal-text");
+const modalHint = document.getElementById("modal-hint");
 const modalButton = document.getElementById("modal-btn");
 
 let firstCard = null;
@@ -111,18 +112,28 @@ function showModal(step) {
     if (isLast) {
         modalLabel.classList.add("hidden");
         modalText.classList.add("hidden");
+        modalHint.classList.add("hidden");
         modalTitle.classList.remove("hidden");
-        modalButton.textContent = "Play Again";
+        modalButton.classList.remove("hidden");
     } else {
         modalLabel.textContent = `ABOUT ME · ${step} / ${facts.length}`;
-        modalLabel.classList.remove("hidden");
         modalText.textContent = facts[step - 1];
+        modalLabel.classList.remove("hidden");
         modalText.classList.remove("hidden");
+        modalHint.classList.remove("hidden");
         modalTitle.classList.add("hidden");
-        modalButton.textContent = "Continue";
+        modalButton.classList.add("hidden");
     }
 
     modal.classList.remove("hidden");
+}
+
+function closeModal() {
+    // Son mesajda yalnız "Play Again" düyməsi işləyir
+    if (matchedPairs === cardItems.length) return;
+
+    modal.classList.add("hidden");
+    lockBoard = false;
 }
 
 function checkMatch() {
@@ -137,7 +148,7 @@ function checkMatch() {
 
         resetTurn();
 
-        // Pəncərə bağlanana qədər kartlar bağlı qalır
+        // Oyun dayanır, məlumat bağlanana qədər kartlar işləmir
         lockBoard = true;
 
         modalTimer = setTimeout(() => {
@@ -160,16 +171,19 @@ function resetTurn() {
     lockBoard = false;
 }
 
-modalButton.addEventListener("click", () => {
-    if (matchedPairs === cardItems.length) {
-        createGame();
-        return;
-    }
+// Ekranın istənilən yerinə klikləyəndə məlumat bağlanır
+modal.addEventListener("click", closeModal);
 
-    modal.classList.add("hidden");
-    lockBoard = false;
+// Klaviatura: Enter, Space və ya Escape ilə də bağlanır
+document.addEventListener("keydown", (e) => {
+    if (modal.classList.contains("hidden")) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+    }
 });
 
+modalButton.addEventListener("click", createGame);
 restartButton.addEventListener("click", createGame);
 
 createGame();
